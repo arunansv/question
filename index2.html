@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhavatharani Questions 💖</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  margin:0;min-height:100vh;
+  background:linear-gradient(135deg,#ff5f9e,#ff85b3);
+  display:flex;justify-content:center;align-items:center;
+  color:white;
+}
+.page{
+  width:95%;max-width:750px;
+  background:rgba(0,0,0,.45);
+  padding:25px;border-radius:25px;
+}
+h2{text-align:center}
+.section{
+  margin-top:20px;
+  padding:15px;
+  background:rgba(255,255,255,.08);
+  border-radius:20px;
+}
+.section h3{margin-top:0}
+input{
+  width:100%;
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  margin-top:8px;
+}
+button{
+  margin-top:8px;
+  padding:8px 18px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+.add{background:#ffeb3b;color:#e91e63}
+.save{background:#4caf50;color:white}
+.mail{background:#2196f3;color:white}
+.list{margin-top:10px}
+.list div{margin-bottom:4px}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+  <h2>💬 Bhavatharani Ask Me 💖</h2>
+
+  <!-- TRUTH -->
+  <div class="section">
+    <h3>💗 Truth</h3>
+    <input id="truthInput" placeholder="Type truth question">
+    <button class="add" onclick="addQ('truth')">+ Add</button>
+    <div class="list" id="truthList"></div>
+  </div>
+
+  <!-- DARE -->
+  <div class="section">
+    <h3>🔥 Dare</h3>
+    <input id="dareInput" placeholder="Type dare question">
+    <button class="add" onclick="addQ('dare')">+ Add</button>
+    <div class="list" id="dareList"></div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="section">
+    <h3>💭 Questions</h3>
+    <input id="quesInput" placeholder="Type question">
+    <button class="add" onclick="addQ('ques')">+ Add</button>
+    <div class="list" id="quesList"></div>
+  </div>
+
+  <!-- KIDS -->
+  <div class="section">
+    <h3>👶 Kids</h3>
+    <input id="kidsInput" placeholder="Type kids question">
+    <button class="add" onclick="addQ('kids')">+ Add</button>
+    <div class="list" id="kidsList"></div>
+  </div>
+
+  <br>
+  <button class="save" onclick="download()">📥 Download</button>
+  <button class="mail" onclick="sendMail()">📧 Send Gmail</button>
+</div>
+
+<script>
+const data={
+  truth:[], dare:[], ques:[], kids:[]
+};
+
+function addQ(type){
+  const input=document.getElementById(type+"Input");
+  const list=document.getElementById(type+"List");
+  if(!input.value.trim()) return;
+
+  data[type].push(input.value.trim());
+  input.value="";
+  render(type);
+}
+
+function render(type){
+  const list=document.getElementById(type+"List");
+  list.innerHTML="";
+  data[type].forEach((q,i)=>{
+    list.innerHTML+=`<div>${i+1}. ${q}</div>`;
+  });
+}
+
+function buildText(){
+  let t="💖 Bhavatharani Questions 💖\n\n";
+  for(let k in data){
+    if(data[k].length){
+      t+=k.toUpperCase()+"\n";
+      data[k].forEach((q,i)=>t+=`${i+1}. ${q}\n`);
+      t+="\n";
+    }
+  }
+  return t;
+}
+
+function download(){
+  const txt=buildText();
+  const blob=new Blob([txt],{type:"text/plain"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="bhavatharani_questions.txt";
+  a.click();
+}
+
+function sendMail(){
+  const body=encodeURIComponent(buildText());
+  const to="arunan2726@gmail.com,bhavatharani1616@gmail.com";
+  const subject="💖 Bhavatharani Questions";
+  const url=`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${encodeURIComponent(subject)}&body=${body}`;
+  window.open(url,"_blank");
+}
+
+
+</script>
+
+</body>
+</html>

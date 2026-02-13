@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Game 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff6fae,#ff9bcf);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+
+/* NO OVERLAY */
+.page{
+  display:none;
+  width:95%;
+  max-width:720px;
+  background:transparent;
+  padding:25px;
+}
+.page.active{display:block}
+
+h1,h2{text-align:center}
+
+/* BUTTON BASE */
+button{
+  padding:14px 26px;
+  margin:8px;
+  border:none;
+  border-radius:35px;
+  font-size:1em;
+  cursor:pointer;
+  font-weight:600;
+  box-shadow:0 6px 15px rgba(0,0,0,.15);
+}
+
+/* BUTTON COLORS */
+.main{background:#fff;color:#ff2f7d}
+.truth{background:#ff2f7d;color:#fff}
+.dare{background:#2979ff;color:#fff}
+.ques{background:#8e24aa;color:#fff}
+.kids{background:#ff9100;color:#fff}
+.ask{background:#00e5ff;color:#000}
+.save{background:#00c853;color:#fff}
+.mail{background:#3949ab;color:#fff}
+.whatsapp{background:#1ebe5d;color:#fff}
+.back{background:#ffffffaa;color:#ff2f7d}
+
+/* TEXT + INPUT */
+.question{
+  margin-top:18px;
+  font-weight:bold;
+}
+
+textarea{
+  width:100%;
+  min-height:70px;
+  margin-top:8px;
+  padding:12px;
+  border-radius:18px;
+  border:none;
+  resize:none;
+  font-size:15px;
+}
+
+.qaBlock{
+  margin-bottom:18px;
+  padding-bottom:12px;
+  border-bottom:2px dashed #fff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <h1>💖 Hi Bhavatharani</h1>
+  <center>
+  <button class="main" onclick="go('home','menu')">Start Game 💌</button>
+</center>
+</div>
+<center>
+<!-- MENU -->
+<div class="page" id="menu">
+  <h2>Choose 💭</h2>
+
+  <button class="truth" onclick="openSection('truth')">Truth</button>
+  <button class="dare" onclick="openSection('dare')">Dare</button>
+  <button class="ques" onclick="openSection('questions')">Questions</button>
+  <button class="kids" onclick="openSection('kids')">Kids</button>
+   <button class="ask"  onclick ="location.href='index2.html'">
+💬 Bhavatharani Ask Me❤️</button>
+
+  <br><br>
+
+  <button class="mail" onclick="sendMail()">📧 Gmail</button>
+  <button class="whatsapp" onclick="sendWhatsApp()">📲 WhatsApp</button>
+
+  <br><br>
+  <button class="back" onclick="go('menu','home')">Back</button>
+</div>
+
+<!-- ANSWER PAGE -->
+<div class="page" id="answerPage">
+  <h2 id="sectionTitle"></h2>
+  <div id="qa"></div>
+  <button class="save" onclick="saveAnswers()">Save Answers 💖</button>
+  <button class="back" onclick="go('answerPage','menu')">Back</button>
+</div>
+
+<!-- ASK PAGE -->
+<div class="page" id="askPage">
+  <h2>💬 Ask Me</h2>
+
+  <div class="question">Truth</div>
+  <textarea id="askTruth"></textarea>
+
+  <div class="question">Dare</div>
+  <textarea id="askDare"></textarea>
+
+  <div class="question">Questions</div>
+  <textarea id="askQues"></textarea>
+
+  <div class="question">Kids</div>
+  <textarea id="askKids"></textarea>
+
+  <button class="save" onclick="saveAsked()">Save Questions 💖</button>
+  <button class="back" onclick="go('askPage','menu')">Back</button>
+</div>
+
+<!-- RESULT -->
+<div class="page" id="result">
+  <h2>💌 Saved Content</h2>
+  <div id="output"></div>
+  <button class="back" onclick="go('result','menu')">Back</button>
+</div>
+
+<script>
+let collected="";
+
+function go(a,b){
+  document.getElementById(a).classList.remove("active");
+  document.getElementById(b).classList.add("active");
+}
+
+const data={
+  truth:[
+"💖 Chellam, naa ennalam tappu pannren-nu un manasu solludhu, Bhavatharani?",
+"😌 Thangam, naa epdi irundhaa unakku pidikkum-nu sollu?",
+"🥰 Pattu, naa unakku romba care pannren-nu nee feel pannina first moment edhu?",
+"😳 Chellam papa, naa jealous aagren-nu unakku theriyuma?",
+"💭 Thangam, naa silent-aa irundhaa, nee first message panna aasai padra moment edhu?",
+"😊 Bhavatharani, un phone-la en peru varumbodhu smile varuma?",
+"😆 Pattu, naa childish-aa irundhaalum unakku pidikkuma?",
+"😂 Chellam, naa teasing pannumbodhu, unakku sirippu varuma?",
+"💗 Thangam, unakku naa irundha safest-aa feel pannum moment edhu?",
+"💞 Bhavatharani, naa pannina small thing unakku romba special-aa feel pannichaa?",
+"🥹 Chellam papa, naa improve panna aasai padra oru vishayam edhu?",
+"🌸 Pattu, unakku naa romba important-nu feel pannina first moment edhu?",
+"💌 Thangam, naa miss pannumbodhu, unakku epdi feel aagum?",
+"🥰 Bhavatharani, naa panna oru wrong move unakku romba kashtamaa irundha, naa epdi correct panna aasai padra?",
+"💫 Chellam, naa unga mood improve panna epdi pannuren-nu sollu?",
+"💖 Pattu, naa unna surprise panna aasai padra oru thing edhu?",
+"😍 Thangam, naa unakku romba proud-aa feel pannina moment edhu?",
+"💝 Bhavatharani, naa unga life-la vandhadhukapram nee change panna aasai padra oru good thing edhu?",
+"💭 Chellam, naa unga silent moment-la irundhaa, unakku adhu comfortable-aa irukkuma?",
+"💞 Pattu, naa unga dreams support panna romba serious-aa irukkiren-nu sollu?"
+],
+  dare:[
+"🥰 Bhavatharani, enakku oru cute nickname sollu, Chellam!",
+"💌 Thangam, indha moment-la un sweetest thought sollu.",
+"😂 Pattu, namma inside joke onnu sollu.",
+"😆 Chellam papa, naa pannina oru silly habit copy pannuu.",
+"💖 Bhavatharani, 'Naa unna care pannren' nu different style-la type pannuu.",
+"😊 Thangam, un day-la romba happy moment sollu.",
+"💫 Pattu, namma future-la oru cute plan imagine panni sollu.",
+"🎵 Bhavatharani, unakku pidicha song name sollu – mood explain pannama.",
+"😳 Chellam, naa message panninaa eppo reply pannuva-nu honest-aa sollu.",
+"💞 Thangam, indha game mudinja apram unakku epdi feel aagudhu-nu sollu.",
+"🥹 Bhavatharani, un first crush memory onnu sollu (sweet-a keep panna).",
+"😆 Pattu, indha minute-la cute selfie eduthu share pannuu (text-la).",
+"💌 Chellam papa, unakku romba special-a feel pannina moment mimic pannuu.",
+"😍 Thangam, naa irundha happiest memory sollu.",
+"🌸 Bhavatharani, indha room-la oru secret cute thing point pannuu.",
+"💖 Pattu, un favourite emoji combination unakku romba cute-nu sollu.",
+"🥰 Chellam, ellamey silent-aa irundhaalum, naa pakkathula irundhaa unakku adhu safe-a irukkuma?",
+"💞 Thangam, un day-la small thing pidichaa adha explain pannuu.",
+"💫 Bhavatharani, unakku romba confidence kudukka oru compliment sollu.",
+"😍 Pattu, indha game mudinja apram, unaku venumna first hug imagine pannuu."
+],
+  questions:[
+    
+"🤍✨ If suppose na life jeikalana enakaga varuviya ena nambi naa venum nu?",
+"💖🌙 Namma love story-la, 14 months age difference unakku enna interesting feel pannuva? Any proud moments or teasing moments?",
+"🌌✨ Rendu perum silent-a irundhaalum, un heart ennai miss pannuvadhunu yosikkumaa?",
+"🏡💞 Future veetla oru lazy Sunday-la, naan un pakkathula irundhaa, un mind-la first thing enna varum?",
+"🫶🌸 Namma love story pathi friends-ku sollumbodhu, unaku shame feel aaguma illa proud-aa?",
+"🌙💭 Naan younger-a irundha, unakku ennoda maturity pathi enna thoughts varum?",
+"💖🕊️ Namma rendu perum stress-a irundhaalum, un calm place-aa naan irukka aasai padra?",
+
+"🤍✨ naa unna emathitu poiduven ninaikariya ?",
+"🏠💫 Veetla rain sound, coffee aroma, naan un pakkathula irundhaa, adhu unakku comfort-aa feel aaguma?",
+"🌌🤍 Kids grow pannumbodhu, unaku first lesson teach panna aasai padra thing enna?",
+"💞💭 Late night overthinking varumbodhu, naan unakku safe thought-aa irukka aasai padra moments enna?",
+"🌙✨ Namma future-la romba busy-a irundhaalum, unakku miss panna koodaadhu-nu enna situation varum?",
+"🫂💖 Namma rendu perum arguments panna bodhu, epdi compromise panna aasai padra un moment enna?",
+"🏡💞 Rendu veetla chill panna time, unakku pidicha corner edhu? And adhu epdi decorate panna aasai padra?",
+"💫🌌 Unaku ennoda younger side shame feel aaguma-nu yosikkum bodhu, naan epdi make you proud panna aasai padra?",
+
+"🤍✨ naa unaku evalave imp sollu?",
+"💭🤍 Namma past-la hurt irundhaalum, future-la hopeful-aa irukkura un reason enna?",
+"💖🫂 Namma rendu perum tired night-la, unakku epdi comfort-a irukkanum-nu expect pannuva?",
+"🌙✨ Namma love story-ku small surprises eduththaal, unaku romba happy-aa feel pannuva surprises enna?",
+"🏡💞 Veetla late night-la, kids sleep pannitu, namma rendu perum pesura topic enna irukkum-nu imagine pannirukkiyaa?",
+"🌌💫 Namma future-la old aana appuram, late night nostalgic-a irundhaal, enna memories discuss pannuva?",
+"🤍🕊️ Namma rendu perum dream vacation plan pannumbodhu, unaku first enna priority?",
+"💖🌙 Namma intro friends/family-ku panna bodhu, unaku shame-a feel aagumaa younger side irundha, illa cute feel pannuva?"
+],
+  kids:["👶💖 Namma first baby-a paakkum bodhu, un heart-la enna first feeling varum-nu imagine pannuva?",
+"🍼🤍 Baby night-la azhudhaa, naan epdi irukkanum-nu nee expect pannuva?",
+"👨‍👩‍👧‍👦✨ Namma kids-ku namma love epdi example-aa irukkanum-nu unakku thonudhu?",
+"🎒😊 Kids school-ku first day anuppum bodhu, unakku romba proud-aa illa bayamaa feel aagumaa?",
+"🤱💞 Namma baby-a thooki nadakkum bodhu, naan epdi irundhaa unakku romba emotional-aa feel aagum?",
+"📖🌙 Kids sleep panna munna, namma epdi bedtime routine create pannalaam-nu imagine pannirukkiyaa?",
+"👶✨ Baby first time nadandhaa, nee enna seyyuva-nu yosichirukkiyaa?",
+"🎶🍼 Namma baby-ku nee paadi kaattuva paattu irukkaa?",
+"👨‍👩‍👧🤍 Kids-ku appa amma-na fear illa safety-nu feel panna vaikkalaam-nu nee ninaikkiriya?",
+"🧸💖 Baby romba upset-aa irundhaa, naan epdi calm-a handle panna aasai padra?",
+"🌱✨ Namma kids-ku namma teach panna aasai padra first life value enna?",
+"👶💫 Baby first word enna irukkanum-nu unakku romba aasai?",
+"🏡👨‍👩‍👧‍👦 Veetla kids sirippu sound irukkum bodhu, unakku epdi feel panna vaikkum?",
+"🎂🎈 Baby birthday celebrate pannum bodhu, romba simple-aa illa grand-aa irukkanum-nu feel pannuva?",
+"🤍🫂 Kids romba emotional-aa irundhaa, namma epdi support pannalaam-nu nee yosikkiriya?",
+"👶🌙 Baby night-la thoonga munna, namma rendu perum enna pesikkittu iruppom?",
+"📸💞 Kids childhood memories capture pannalaam-nu romba aasai padra moment edhu?",
+"🧸✨ Baby-ku first toy vaangum bodhu, unakku epdi feel aagum?",
+"👨‍👩‍👧‍👦🤍 Namma kids namma rendu peraiyum paathu 'safe' nu feel panna vaikkum bonding epdi irukkanum?",
+"🎒💖 Kids exams time-la namma pressure kudukkaama support pannalaam-nu nee ninaikkiriya?",
+"👶🌸 Baby sirikkum bodhu, unakku ella tired-um marandhu pogum-nu feel pannuvaa?",
+"🏡✨ Namma future veetla kids-ku romba pidicha corner edhu-nu imagine pannuva?",
+"🫶👨‍👩‍👧 Kids romba sensitive-aa irundhaa, namma epdi handle pannalaam-nu nee feel pannuva?",
+"👶💞 Baby first hug kudukkum bodhu, un reaction epdi irukkum?",
+"🌈✨ Kids mistakes panna appuram, namma epdi correct pannalaam-nu nee ninaikkiriya?",
+"👨‍👩‍👧‍👦🤍 Namma kids-ku namma relationship oru safe example-aa irukkanum-nu nee aasai padraaya?",
+"🍼🌙 Baby thoongum bodhu, namma rendu perum silent-aa irundhaalum adhu romba peaceful-aa irukkum-nu feel pannuva?",
+"👶💖 Baby romba attached-aa irundhaa, unakku adhu romba emotional-aa irukkumaa?",
+"🏡👨‍👩‍👧 Kids veetla irundhaa, house romba alive-aa feel aagum-nu nee ninaikkiriya?",
+"🤍✨ Namma kids future-la namma rendu per pathi proud-aa solluvaanga-nu un heart feel pannudha?"
+]
+};
+
+function openSection(type){
+  qa.innerHTML="";
+  sectionTitle.innerText=type.toUpperCase();
+  data[type].forEach(q=>{
+    qa.innerHTML+=`
+      <div class="qaBlock">
+        <div class="question">${q}</div>
+        <textarea></textarea>
+      </div>`;
+  });
+  go("menu","answerPage");
+}
+
+function saveAnswers(){
+  collected+=`\n--- ${sectionTitle.innerText} ANSWERS ---\n\n`;
+  document.querySelectorAll(".qaBlock").forEach(b=>{
+    let q=b.querySelector(".question").innerText;
+    let a=b.querySelector("textarea").value.trim();
+    if(a) collected+=`${q}\nAnswer: ${a}\n\n`;
+  });
+  output.innerHTML=`<pre>${collected}</pre>`;
+  go("answerPage","result");
+}
+
+function saveAsked(){
+  collected+=`\n--- BHAVATHARANI ASKED ---\n\n`;
+  if(askTruth.value) collected+=`Truth:\n${askTruth.value}\n\n`;
+  if(askDare.value) collected+=`Dare:\n${askDare.value}\n\n`;
+  if(askQues.value) collected+=`Questions:\n${askQues.value}\n\n`;
+  if(askKids.value) collected+=`Kids:\n${askKids.value}\n\n`;
+  output.innerHTML=`<pre>${collected}</pre>`;
+  go("askPage","result");
+}
+
+function sendMail(){
+  if(!collected.trim()) return alert("No data 💔");
+  window.open(
+    `https://mail.google.com/mail/?view=cm&fs=1&su=💖 Love Game&body=${encodeURIComponent(collected)}`,
+    "_blank"
+  );
+}
+
+function sendWhatsApp(){
+  if(!collected.trim()) return alert("No data 💔");
+  window.open(
+    `https://wa.me/?text=${encodeURIComponent(collected)}`,
+    "_blank"
+  );
+}
+function getRandomTruth() {
+  return truths[Math.floor(Math.random() * truths.length)];
+}
+
+function getRandomDare() {
+  return dares[Math.floor(Math.random() * dares.length)];
+}
+
+// Example usage
+console.log("💖 TRUTH: " + getRandomTruth());
+console.log("😜 DARE: " + getRandomDare());
+
+
+</script>
+</center>
+</body>
+</html>
